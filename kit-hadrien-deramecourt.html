@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Kit carte de vœux · Hadrien Deramecourt</title>
+<style>body{margin:0;background:#F3EEE4;font-family:Helvetica,Arial,sans-serif;color:#2F3D33}main{max-width:640px;margin:0 auto;padding:28px 20px}
+h1{font-size:22px;margin:0 0 6px}p{line-height:1.5}.box{background:#fff;border-radius:12px;padding:16px;margin:18px 0}
+button{background:#2F3D33;color:#F3EEE4;border:0;border-radius:30px;padding:12px 22px;font-size:15px;cursor:pointer}code{background:#eee;padding:2px 6px;border-radius:4px;word-break:break-all}.ok{color:#5a7a3a;font-size:14px;margin-left:10px}</style></head>
+<body><main>
+<h1>Kit carte de vœux 2027 · Hadrien</h1>
+<p>Votre lien à envoyer par WhatsApp, SMS ou Google Chat :</p>
+<div class="box"><code id="lien">https://voeux.abriculteurs.com/hadrien-deramecourt</code><br><br><button onclick="cp('lien')">Copier le lien</button><span class="ok" id="ok1"></span></div>
+<p>Pour un email : copiez le bloc ci-dessous et collez-le dans votre mail. L'image est cliquable et ouvre votre carte.</p>
+<div class="box"><div id="bloc"><a href="https://voeux.abriculteurs.com/hadrien-deramecourt"><img src="https://voeux.abriculteurs.com/email-hadrien-deramecourt.jpg" width="560" alt="Bonne année 2027 · Ouvrir ma carte de vœux" style="width:100%;max-width:560px;height:auto;border:0;border-radius:8px;display:block"></a></div><br>
+<button onclick="cpBloc()">Copier le bloc email</button><span class="ok" id="ok2"></span></div>
+</main><script>
+async function cp(id){await navigator.clipboard.writeText(document.getElementById(id).textContent);document.getElementById('ok1').textContent='Copié'}
+async function cpBloc(){const h=document.getElementById('bloc').innerHTML;try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob(['https://voeux.abriculteurs.com/hadrien-deramecourt'],{type:'text/plain'})})])}catch(e){const r=document.createRange();r.selectNode(document.getElementById('bloc'));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy')}document.getElementById('ok2').textContent='Copié, collez-le dans votre mail'}
+</script></body></html>
