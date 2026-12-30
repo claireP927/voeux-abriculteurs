@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<base href="/visite/">
+<script>window.AGENT_SLUG="cedric-coffin";</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cédric vous souhaite une belle année 2027</title>
+<meta name="claude:search" content="Carte de voeux vidéo animée en plein écran pour la nouvelle année 2027. Un film de quelques secondes (salon de chalet, vue extérieure, café) puis une carte finale avec le message du conseiller, une photo et deux boutons. Style cocooning vert, ocre et crème.">
+<meta name="description" content="Entrez, on vous souhaite une très belle année. Le réseau familial au service immobilier d'exception.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#506554">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cédric vous souhaite une belle année 2027">
+<meta property="og:description" content="Cliquez pour voir ma vidéo">
+<meta property="og:image" content="https://voeux.abriculteurs.com/visite/og/cedric-coffin.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://voeux.abriculteurs.com/visite/cedric-coffin/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="font" type="font/woff2" href="fonts/poppins-latin-600-normal.woff2" crossorigin>
+<style>
+@font-face{font-family:"Mrs Saint Delafield";font-weight:400;font-display:swap;src:url(fonts/mrs-saint-delafield-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(fonts/poppins-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(fonts/poppins-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(fonts/poppins-latin-600-normal.woff2) format("woff2")}
+:root{--vert:#506554;--ocre:#C49A6C;--creme:#F7F4EE}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#1d2620;color:var(--creme);font-family:Poppins,system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;background:#1d2620}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#1d2620}
+.pastille{position:fixed;right:0;top:calc(env(safe-area-inset-top) + 22px);z-index:30;background:var(--ocre);color:#fff;font-weight:500;font-size:13px;letter-spacing:.02em;padding:8px 16px 8px 18px;border-radius:999px 0 0 999px;text-decoration:none}
+.layer{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .7s ease,visibility .7s}
+.hidden{opacity:0;visibility:hidden;pointer-events:none}
+#intro{z-index:20;background:linear-gradient(rgba(29,38,32,.55),rgba(29,38,32,.78))}
+#intro h1,#fin h2{font-weight:600;font-size:clamp(46px,9vw,84px);line-height:1.05;letter-spacing:-.01em}
+.pt{color:var(--ocre)}
+#intro p{margin-top:14px;font-weight:400;font-size:clamp(15px,2.6vw,19px);opacity:.92}
+.btn{display:inline-block;margin-top:34px;background:var(--ocre);color:#fff;border:0;border-radius:999px;padding:16px 34px;font:600 16px Poppins,sans-serif;text-decoration:none;cursor:pointer}
+.btn:active{transform:scale(.97)}
+#fin{z-index:20;background:rgba(40,52,44,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#fin h2{font-size:clamp(34px,7vw,56px)}
+#fin .sub{margin-top:12px;font-size:clamp(16px,3vw,20px);opacity:.95}
+#fin .claim{margin-top:30px;font-size:12px;letter-spacing:.04em;opacity:.7;max-width:300px}
+#fin .btn{margin-top:30px;max-width:92%;padding:15px 26px;font-size:14.5px;line-height:1.35}
+.rev{margin-top:20px;background:none;border:0;color:var(--creme);font:500 14px Poppins,sans-serif;text-decoration:underline;text-underline-offset:4px;opacity:.85;cursor:pointer}
+#snd{position:fixed;left:14px;top:calc(env(safe-area-inset-top) + 18px);z-index:30;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;cursor:pointer}
+#ctl{position:absolute;left:0;right:0;bottom:0;height:34px;z-index:15;touch-action:none;cursor:pointer;padding-bottom:env(safe-area-inset-bottom)}
+#ctl i{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 0px);height:4px;background:rgba(255,255,255,.22)}
+#ctl b{display:block;height:100%;width:0;background:var(--ocre)}
+#flash{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px;border-radius:50%;background:rgba(0,0,0,.38);z-index:14;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none}
+#flash.go{animation:fl .6s ease}
+@keyframes fl{0%{opacity:.95;transform:scale(.8)}100%{opacity:0;transform:scale(1.25)}}
+#flash svg{width:30px;height:30px;fill:#fff}
+
+#fin{overflow-y:auto;justify-content:flex-start;padding-top:max(28px,env(safe-area-inset-top))}
+#fin .carte{margin:auto;width:min(520px,100%);background:var(--creme);color:#2F3D33;border-radius:22px;padding:30px 26px 24px;box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:left;transform:translateY(24px) scale(.97);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1) .15s,opacity .8s ease .15s}
+#fin:not(.hidden) .carte{transform:none;opacity:1}
+#fin .who{display:flex;align-items:center;gap:14px;text-align:left;justify-content:flex-start;margin-top:22px}
+#fin .who img{width:84px;height:84px;border-radius:50%;object-fit:cover;background:#e6dfd2;border:0}
+#fin .who b{display:block;font-weight:600;font-size:17px}#fin .who span{font-size:13px;opacity:.75}
+#fin .carte h2{margin-top:20px;color:var(--vert);font-size:clamp(28px,6vw,38px)}
+#fin .mot{margin-top:14px;font-size:15.5px;line-height:1.6;font-weight:400}
+#fin .sig{margin-top:10px;font-family:'Mrs Saint Delafield','Brush Script MT',cursive;font-weight:400;color:var(--vert);font-size:58px;line-height:1;transform:rotate(-3deg);transform-origin:left center}
+#fin .acts{display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:16px}
+#fin .acts .btn{margin:0;width:100%;max-width:340px;padding:14px 20px;font-size:14.5px;text-align:center;display:block}#fin .btn.out{font-weight:400}
+#fin .btn.out{background:#fff;color:var(--ocre);border:1.5px solid var(--ocre);box-shadow:none}
+#fin .claim{margin:18px auto 0;text-align:center;font-size:12px;opacity:.6;max-width:300px;color:#2F3D33}
+#fin .rev{color:var(--vert);margin:12px auto 0;display:block}
+#fin .mot span,#fin .sig,#fin .who{opacity:0;transform:translateY(8px);transition:opacity .7s ease,transform .7s ease}
+#fin:not(.hidden) .mot span,#fin:not(.hidden) .who{opacity:1;transform:none}#fin:not(.hidden) .sig{opacity:1;transform:rotate(-3deg)}
+@media (prefers-reduced-motion:reduce){.layer{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <video id="v" playsinline webkit-playsinline preload="auto"></video>
+  <button id="snd" aria-label="Couper ou activer le son" title="Son">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path id="sp" d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+  </button>
+  <div id="flash"><svg viewBox="0 0 24 24" id="ico"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></div>
+  <div id="ctl" aria-label="Avancement de la visite"><i><b id="bar"></b></i></div>
+
+  <section class="layer" id="intro">
+    <h1>Entrez<span class="pt">.</span></h1>
+    <p>Une petite visite pour bien commencer l'année.</p>
+    <button class="btn" id="go">Lancer la visite</button>
+    <p style="margin-top:14px;font-size:13px;opacity:.7">Avec le son, c'est mieux.</p>
+  </section>
+
+  <section class="layer hidden" id="fin">
+    <div class="carte">
+      <h2>Bonne année 2027<span class="pt">.</span></h2>
+      <p class="mot" id="ag-msg"></p>
+      <div class="who"><img id="ag-photo" alt="" width="84" height="84"><div><b id="ag-nom"></b><span id="ag-titre"></span></div></div>
+      <div class="acts">
+        <a class="btn out" id="cta" target="_blank" rel="noopener">Pré-estimez votre bien en 2 minutes</a>
+        <a class="btn" id="ag-tel" href="#">Contactez-moi</a>
+      </div>
+      <p class="claim">Le réseau familial<br>au service immobilier d'exception.</p>
+      <button class="rev" id="rev">Revoir la vidéo</button>
+    </div>
+  </section>
+</div>
+<a class="pastille" href="https://abriculteurs.com/" target="_blank" rel="noopener">abriculteurs.com</a>
+
+<script>
+(function(){
+  var v=document.getElementById('v'),intro=document.getElementById('intro'),fin=document.getElementById('fin'),
+      bar=document.getElementById('bar'),ctl=document.getElementById('ctl'),flash=document.getElementById('flash'),ico=document.getElementById('ico');
+  var portrait=window.matchMedia('(max-aspect-ratio: 1/1)').matches;
+  v.poster=portrait?'poster-portrait.jpg':'poster-paysage.jpg';
+  v.src=portrait?'media/visite-portrait.mp4':'media/visite-paysage.mp4';
+  document.getElementById('intro').style.backgroundImage='';
+  var started=false; v.muted=false;
+  var snd=document.getElementById('snd'),sp=document.getElementById('sp');
+  snd.addEventListener('click',function(e){e.stopPropagation();v.muted=!v.muted;snd.style.opacity=v.muted?.55:1;sp.setAttribute('d',v.muted?'M3 9v6h4l5 4V5L7 9H3zm13.6 3 2.4-2.4-1.1-1.1L15.5 11l-2.4-2.4L12 9.7l2.4 2.3-2.4 2.4 1.1 1.1 2.4-2.4 2.4 2.4 1.1-1.1z':'M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z')});
+  function show(el){el.classList.remove('hidden')} function hide(el){el.classList.add('hidden')}
+  function play(){var p=v.play(); if(p&&p.catch)p.catch(function(){show(intro)})}
+  function pop(paused){ico.innerHTML=paused?'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>';flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go')}
+  document.getElementById('go').addEventListener('click',function(){started=true;hide(intro);hide(fin);play()});
+  document.getElementById('rev').addEventListener('click',function(){hide(fin);v.currentTime=0;play()});
+  v.addEventListener('click',function(){if(!started)return; if(v.paused){play();pop(false)}else{v.pause();pop(true)}});
+  document.addEventListener('keydown',function(e){if(e.code==='Space'&&started&&fin.classList.contains('hidden')){e.preventDefault();v.click()}});
+  v.addEventListener('timeupdate',function(){if(v.duration)bar.style.width=(100*v.currentTime/v.duration)+'%'});
+  var t;
+  v.addEventListener('ended',function(){clearTimeout(t);t=setTimeout(function(){if(v.ended)show(fin)},1600)});
+  v.addEventListener('play',function(){clearTimeout(t);hide(fin)});
+  function seek(e){var r=ctl.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;x=Math.max(0,Math.min(1,x));if(v.duration){v.currentTime=x*v.duration;bar.style.width=(x*100)+'%'}}
+  var drag=false;
+  ctl.addEventListener('pointerdown',function(e){drag=true;ctl.setPointerCapture(e.pointerId);hide(fin);seek(e)});
+  ctl.addEventListener('pointermove',function(e){if(drag)seek(e)});
+  ctl.addEventListener('pointerup',function(){drag=false});
+})();
+</script>
+
+<script>
+(function(){
+var AG={"gregory-dumans":{"nom":"Grégory Dumans","titre":"Conseiller immobilier","tel":"06 14 88 40 63","photo":"photos/gregory-dumans.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698caf7ab1714bbb80dae917&owner=6982019004d269735c4d0e5d"},"anne-charlotte-sedano":{"nom":"Anne-Charlotte Sedano","titre":"Conseillère en immobilier","tel":"06 89 69 08 44","photo":"photos/anne-charlotte-sedano.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698caf7ab1714bbb80dae917&owner=6981ff8202a3ece3e17f292e"},"berengere-cabart":{"nom":"Bérengère Cabart","titre":"Conseillère en immobilier","tel":"06 78 10 15 64","photo":"photos/berengere-cabart.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698caf7ab1714bbb80dae917&owner=6b127ce9b177b2165f356831"},"lucie-couve":{"nom":"Lucie Couve","titre":"Conseillère immobilier salariée","tel":"06 56 68 11 13","photo":"photos/lucie-couve.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698caf7ab1714bbb80dae917&owner=6a2a88c080ca76690be5fa72"},"carole-corsia":{"nom":"Carole Corsia","titre":"Conseillère en immobilier","tel":"06 17 58 25 85","photo":"photos/carole-corsia.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb24bc050fe1046d366a7&owner=6981fffd54270d8fea4238bc"},"camille-dagot":{"nom":"Camille Dagot","titre":"Conseillère en immobilier","tel":"06 17 80 59 35","photo":"photos/camille-dagot.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb24bc050fe1046d366a7&owner=6981ffe254270d8fea40f7d4"},"mathieu-herrou":{"nom":"Mathieu Herrou","titre":"Conseiller immobilier","tel":"06 10 22 37 90","photo":"photos/mathieu-herrou.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb24bc050fe1046d366a7&owner=698202a402a3ece3e1af99f4"},"mathilde-martin":{"nom":"Mathilde Martin","titre":"Conseillère en immobilier","tel":"07 44 43 35 67","photo":"photos/mathilde-martin.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb24bc050fe1046d366a7&owner=698202c254270d8fea6e658b"},"chloe-fauvergue":{"nom":"Chloé Fauvergue","titre":"Conseillère en immobilier","tel":"06 28 91 02 84","photo":"photos/chloe-fauvergue.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb24bc050fe1046d366a7&owner=6a0f247c9106811604ff8a29"},"laurence-bariller":{"nom":"Laurence Bariller","titre":"Conseillère en immobilier","tel":"06 22 40 82 74","photo":"photos/laurence-bariller.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb26dc050fe1046d85f32&owner=6982028a3c7adb8c3deb8786"},"cedric-coffin":{"nom":"Cédric Coffin","titre":"Conseiller immobilier","tel":"06 61 79 68 33","photo":"photos/cedric-coffin.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb26dc050fe1046d85f32&owner=6982008002a3ece3e18e1da2"},"francois-lagabrielle":{"nom":"François Lagabrielle","titre":"Conseiller immobilier","tel":"06 51 05 58 52","photo":"photos/francois-lagabrielle.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb26dc050fe1046d85f32&owner=6982015902a3ece3e19e73e8"},"benoit-monty":{"nom":"Benoît Monty","titre":"Conseiller immobilier","tel":"06 69 18 76 45","photo":"photos/benoit-monty.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb26dc050fe1046d85f32&owner=6981ffc704d269735c2eb9d4"},"isabelle-rault":{"nom":"Isabelle Rault","titre":"Conseillère en immobilier","tel":"06 75 63 96 83","photo":"photos/isabelle-rault.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb26dc050fe1046d85f32&owner=6982020502a3ece3e1a64236"},"stephanie-anriot":{"nom":"Stéphanie Anriot","titre":"Conseillère en immobilier","tel":"06 20 79 35 40","photo":"photos/stephanie-anriot.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb2ce239dd6ab399bc522&owner=698203433c7adb8c3dfa7337"},"jaume-bosch":{"nom":"Jaume Bosch","titre":"Conseiller immobilier","tel":"07 81 61 41 44","photo":"photos/jaume-bosch.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb2ce239dd6ab399bc522&owner=6982021c02a3ece3e1a86394"},"pascale-ferranti":{"nom":"Pascale Ferranti","titre":"Conseillère en immobilier","tel":"06 27 53 22 29","photo":"photos/pascale-ferranti.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb2ce239dd6ab399bc522&owner=6982030804d269735c63ccc2"},"isabelle-francis":{"nom":"Isabelle Francis","titre":"Conseillère en immobilier","tel":"06 30 50 30 30","photo":"photos/isabelle-francis.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb2ce239dd6ab399bc522&owner=698201c43c7adb8c3de00010","msg":"2027 vous réserve de belles choses.\nDe nouveaux projets, de belles rencontres, des moments à partager et des souvenirs à créer…\nQue 2027 vous apporte tout ce qui rend la vie plus belle.\nJe vous souhaite une année douce, lumineuse et heureuse, chez vous et partout ailleurs."},"celine-glineur":{"nom":"Céline Glineur","titre":"Conseillère en immobilier","tel":"06 80 26 58 63","photo":"photos/celine-glineur.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb2ce239dd6ab399bc522&owner=6982009c02a3ece3e1900d24"},"elodie-grisard":{"nom":"Élodie Grisard","titre":"Conseillère en immobilier","tel":"06 45 47 35 64","photo":"photos/elodie-grisard.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb2ce239dd6ab399bc522&owner=698200f902a3ece3e1984dfd"},"audrey-heiser":{"nom":"Audrey Heiser","titre":"Conseillère en immobilier","tel":"07 57 84 26 20","photo":"photos/audrey-heiser.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb2ce239dd6ab399bc522&owner=6981ffa602a3ece3e1807077"},"olivier-menart":{"nom":"Olivier Ménart","titre":"Conseiller immobilier","tel":"06 70 74 49 35","photo":"photos/olivier-menart.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb2ce239dd6ab399bc522&owner=698202ef3c7adb8c3df2520a"},"elisabeth-philippon":{"nom":"Elisabeth Philippon","titre":"Conseillère en immobilier","tel":"06 66 13 04 35","photo":"photos/elisabeth-philippon.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb2ce239dd6ab399bc522&owner=69ba61ca29a347ea2442c6bf"},"alexandre-hamaide":{"nom":"Alexandre Hamaide","titre":"Conseiller immobilier","tel":"06 61 69 13 01","photo":"photos/alexandre-hamaide.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb2ce239dd6ab399bc522&owner=6ace556a68db3c7b9d387b66"},"marwane-dardache":{"nom":"Marwane Dardache","titre":"Conseiller immobilier salarié","tel":"06 52 60 57 25","photo":"photos/marwane-dardache.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb2ce239dd6ab399bc522&owner=6ace57fe7f10ae9f44c2a8d5"},"alain-monhem":{"nom":"Alain Monhem","titre":"Conseiller immobilier","tel":"06 15 10 11 22","photo":"photos/alain-monhem.png","estim":"https://abriculteurs.data-immo.com/estimation"},"annabelle-leotier":{"nom":"Annabelle Leotier","titre":"Conseillère en immobilier","tel":"06 95 90 65 79","photo":"photos/annabelle-leotier.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb2f03053b6fe459cb93d&owner=6981ff4a3c7adb8c3db679b8"},"sophie-maucotel":{"nom":"Sophie Maucotel","titre":"Conseillère en immobilier","tel":"06 31 89 50 90","photo":"photos/sophie-maucotel.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb2f03053b6fe459cb93d&owner=6982032854270d8fea751706"},"laura-peffert":{"nom":"Laura Peffert","titre":"Conseillère en immobilier","tel":"06 29 46 70 54","photo":"photos/laura-peffert.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb2f03053b6fe459cb93d&owner=698202553c7adb8c3de804b6"},"matthieu-richier":{"nom":"Matthieu Richier","titre":"Conseiller immobilier","tel":"06 30 37 16 93","photo":"photos/matthieu-richier.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb2f03053b6fe459cb93d&owner=698202d954270d8fea6f1a13"},"agnes-saillard":{"nom":"Agnès Saillard","titre":"Conseillère en immobilier","tel":"06 10 11 81 28","photo":"photos/agnes-saillard.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb2f03053b6fe459cb93d&owner=6981ff1e02a3ece3e1747c93"},"johan-vidarte":{"nom":"Johan Vidarte","titre":"Conseiller immobilier","tel":"06 01 86 24 08","photo":"photos/johan-vidarte.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb2f03053b6fe459cb93d&owner=6982023b54270d8fea66b28d"},"marion-delpierre":{"nom":"Marion Delpierre","titre":"Conseillère en immobilier","tel":"06 62 40 06 44","photo":"photos/marion-delpierre.png","estim":"https://abriculteurs.data-immo.com/estimation"},"pauline-defond":{"nom":"Pauline Defond","titre":"Conseillère en immobilier","tel":"06 29 84 59 76","photo":"photos/pauline-defond.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb2f03053b6fe459cb93d&owner=6b1fcba32567b9e7388e4cce"},"estelle-bigouret":{"nom":"Estelle Bigouret","titre":"Conseillère en immobilier","tel":"06 17 14 13 75","photo":"photos/estelle-bigouret.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb3134e5c4e6f9f583228&owner=697737f9825063d07c53083c"},"caroline-boitiaux":{"nom":"Caroline Boitiaux","titre":"Conseillère en immobilier","tel":"07 62 81 07 29","photo":"photos/caroline-boitiaux.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb3134e5c4e6f9f583228&owner=6982003e54270d8fea46a285"},"hadrien-deramecourt":{"nom":"Hadrien Deramecourt","titre":"Conseiller immobilier","tel":"06 61 00 18 44","photo":"photos/hadrien-deramecourt.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb3134e5c4e6f9f583228&owner=698201a83c7adb8c3ddeb7fa"},"laurent-calando":{"nom":"Laurent Calando","titre":"Conseiller immobilier","tel":"06 70 60 01 90","photo":"photos/laurent-calando.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb3134e5c4e6f9f583228&owner=6a0312bf15981ee37a441c15"},"sebastien-michaud":{"nom":"Sébastien Michaud","titre":"Conseiller immobilier","tel":"06 03 61 01 19","photo":"photos/sebastien-michaud.png","estim":"https://abriculteurs.data-immo.com/estimation?agency=698cb3134e5c4e6f9f583228&owner=6acf8aa9dd6fa3738c220b1f"},"claire-adrien":{"nom":"Claire et Adrien Piot","titre":"Co-gérants d’Abriculteurs","tel":"","photo":"photos/claire-adrien.png","estim":"https://abriculteurs.data-immo.com/estimation","duo":1}};
+var DEF="Derrière chaque projet, il y a une famille, des souvenirs et de belles histoires à écrire. C’est ce qui m’anime chaque jour à vos côtés. Je vous souhaite une année 2027 douce et lumineuse, sous votre toit et partout où vous irez.";
+var DUO="Derrière chaque projet, il y a une famille, des souvenirs et de belles histoires à écrire. C’est ce qui nous anime chaque jour à vos côtés. Nous vous souhaitons une année 2027 douce et lumineuse, sous votre toit et partout où vous irez.";
+var q=new URLSearchParams(location.search),k=(window.AGENT_SLUG||q.get('agent')||q.get('a')||'claire-adrien').toLowerCase().replace(/-(2|a|b)$/,'');
+var ag=AG[k]||AG['claire-adrien'];if(!AG[k])k='claire-adrien';
+function $(i){return document.getElementById(i)}
+$('ag-nom').textContent=ag.nom;$('ag-titre').textContent=ag.titre;
+var ph=$('ag-photo');ph.alt=ag.nom;ph.onerror=function(){ph.style.visibility='hidden'};ph.src=ag.photo;
+var msg=ag.msg||(ag.duo?DUO:DEF),m=$('ag-msg');
+msg.split('\n').forEach(function(l,i){if(i)m.appendChild(document.createElement('br'));var s=document.createElement('span');s.textContent=l;s.style.transitionDelay=(0.5+i*0.5)+'s';m.appendChild(s)});
+var t=$('ag-tel');if(ag.tel){t.href='tel:+33'+ag.tel.replace(/\s/g,'').slice(1);t.textContent=ag.duo?'Contactez-nous':'Contactez-moi'}else t.style.display='none';
+var u=ag.estim+(ag.estim.indexOf('?')>-1?'&':'?')+'utm_source=website&utm_medium=carte-voeux&utm_campaign=carte-voeux-2027&utm_content='+k+'-film';
+$('cta').href=u;
+})();
+</script>
+</body>
+</html>
