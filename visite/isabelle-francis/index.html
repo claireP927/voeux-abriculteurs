@@ -38,11 +38,6 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;backgrou
 #intro p{margin-top:14px;font-weight:400;font-size:clamp(15px,2.6vw,19px);opacity:.92}
 .btn{display:inline-block;margin-top:34px;background:var(--ocre);color:#fff;border:0;border-radius:999px;padding:16px 34px;font:600 16px Poppins,sans-serif;text-decoration:none;cursor:pointer}
 .btn:active{transform:scale(.97)}
-#fin{z-index:20;background:rgba(40,52,44,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-#fin h2{font-size:clamp(34px,7vw,56px)}
-#fin .sub{margin-top:12px;font-size:clamp(16px,3vw,20px);opacity:.95}
-#fin .claim{margin-top:30px;font-size:12px;letter-spacing:.04em;opacity:.7;max-width:300px}
-#fin .btn{margin-top:30px;max-width:92%;padding:15px 26px;font-size:14.5px;line-height:1.35}
 .rev{margin-top:20px;background:none;border:0;color:var(--creme);font:500 14px Poppins,sans-serif;text-decoration:underline;text-underline-offset:4px;opacity:.85;cursor:pointer}
 #snd{position:fixed;left:14px;top:calc(env(safe-area-inset-top) + 18px);z-index:30;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;cursor:pointer}
 #ctl{position:absolute;left:0;right:0;bottom:0;height:34px;z-index:15;touch-action:none;cursor:pointer;padding-bottom:env(safe-area-inset-bottom)}
@@ -53,23 +48,48 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;backgrou
 @keyframes fl{0%{opacity:.95;transform:scale(.8)}100%{opacity:0;transform:scale(1.25)}}
 #flash svg{width:30px;height:30px;fill:#fff}
 
-#fin{overflow-y:auto;justify-content:flex-start;padding-top:max(28px,env(safe-area-inset-top))}
-#fin .carte{margin:auto;width:min(520px,100%);background:var(--creme);color:#2F3D33;border-radius:22px;padding:30px 26px 24px;box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:left;transform:translateY(24px) scale(.97);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1) .15s,opacity .8s ease .15s}
-#fin:not(.hidden) .carte{transform:none;opacity:1}
-#fin .who{display:flex;align-items:center;gap:14px;text-align:left;justify-content:flex-start;margin-top:22px}
-#fin .who img{width:84px;height:84px;border-radius:50%;object-fit:cover;background:#e6dfd2;border:0}
-#fin .who b{display:block;font-weight:600;font-size:17px}#fin .who span{font-size:13px;opacity:.75}
-#fin .carte h2{margin-top:20px;color:var(--vert);font-size:clamp(28px,6vw,38px)}
-#fin .mot{margin-top:14px;font-size:15.5px;line-height:1.6;font-weight:400}
-#fin .sig{margin-top:10px;font-family:'Mrs Saint Delafield','Brush Script MT',cursive;font-weight:400;color:var(--vert);font-size:58px;line-height:1;transform:rotate(-3deg);transform-origin:left center}
-#fin .acts{display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:16px}
-#fin .acts .btn{margin:0;width:100%;max-width:340px;padding:14px 20px;font-size:14.5px;text-align:center;display:block}#fin .btn.out{font-weight:400}
-#fin .btn.out{background:#fff;color:var(--ocre);border:1.5px solid var(--ocre);box-shadow:none}
-#fin .claim{margin:18px auto 0;text-align:center;font-size:12px;opacity:.6;max-width:300px;color:#2F3D33}
-#fin .rev{color:var(--vert);margin:12px auto 0;display:block}
-#fin .mot span,#fin .sig,#fin .who{opacity:0;transform:translateY(8px);transition:opacity .7s ease,transform .7s ease}
-#fin:not(.hidden) .mot span,#fin:not(.hidden) .who{opacity:1;transform:none}#fin:not(.hidden) .sig{opacity:1;transform:rotate(-3deg)}
 @media (prefers-reduced-motion:reduce){.layer{transition:none}}
+
+/* ---- volet fiche agent (peek puis ouvert) ---- */
+@keyframes bob{0%,100%{translate:0 2px}50%{translate:0 -4px}}
+@keyframes bump{0%,100%{transform:none}40%{transform:translateY(-9px)}}
+#dim{position:absolute;inset:0;z-index:24;background:rgba(20,26,22,.5);opacity:0;pointer-events:none;transition:opacity .7s ease}
+#dim.on{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){#fin,#dim,#fin .body{transition-duration:.01s}#fin .head .cue svg,#fin.peek.bump .head{animation:none}}
+
+/* ---- volet fiche agent (peek puis ouvert) ---- */
+#fin{--peek:calc(142px + env(safe-area-inset-bottom));position:absolute;left:0;right:0;top:auto;bottom:0;inset:auto 0 0 0;margin:0 auto;width:min(560px,100%);max-height:90dvh;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:0;text-align:left;background:var(--creme);color:#2F3D33;border-radius:24px 24px 0 0;box-shadow:0 -14px 44px rgba(0,0,0,.38);overflow:hidden;opacity:1;visibility:visible;-webkit-backdrop-filter:none;backdrop-filter:none;z-index:25;transform:translateY(105%);transition:transform .95s cubic-bezier(.2,.85,.2,1);will-change:transform;touch-action:none}
+#fin.peek{transform:translateY(calc(100% - var(--peek)))}
+#fin.open{transform:none;touch-action:auto}
+#fin .grab{flex:none;width:44px;height:5px;border-radius:3px;background:rgba(47,61,51,.22);margin:9px auto 0}
+#fin .head{flex:none;display:flex;align-items:center;gap:13px;width:100%;background:none;border:0;padding:10px 20px 0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+#fin .head img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#e6dfd2;flex:none}
+#fin .head .id{flex:1;min-width:0}
+#fin .head b{display:block;font-weight:600;font-size:16.5px;line-height:1.25}
+#fin .head .id span{display:block;font-size:12.5px;opacity:.72;margin-top:1px}
+#fin .head .cue{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:500;color:var(--ocre);line-height:1.15;text-align:center;max-width:84px}
+#fin .head .cue svg{width:22px;height:22px;stroke:var(--ocre);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:bob 1.6s ease-in-out infinite;transition:transform .5s}
+#fin.open .head .cue svg{transform:rotate(180deg);animation:none}
+@keyframes bob{0%,100%{translate:0 2px}50%{translate:0 -4px}}
+#fin.peek.bump .head{animation:bump 1s ease .9s 2}
+@keyframes bump{0%,100%{transform:none}40%{transform:translateY(-9px)}}
+#fin .mini{position:absolute;left:20px;right:20px;top:84px;display:flex;gap:9px;transition:opacity .35s ease}
+#fin .mini .btn{margin:0;flex:1;padding:11px 8px;font-size:13px;line-height:1.2;text-align:center;border-radius:999px;display:block;min-width:0}
+#fin.open .mini{opacity:0;pointer-events:none}
+#fin .body{flex:1;min-height:0;overflow-y:auto;padding:84px 24px calc(18px + env(safe-area-inset-bottom));opacity:0;transition:opacity .45s ease}
+#fin.open .body{opacity:1;transition-delay:.25s}
+#fin .body h2{font-size:clamp(28px,6vw,36px);font-weight:600;line-height:1.1;color:var(--vert);margin:0}
+#fin .mot{margin-top:12px;font-size:15.5px;line-height:1.6}
+#fin .mot span{display:inline;opacity:0;transform:translateY(8px);transition:opacity .7s ease,transform .7s ease}
+#fin.open .mot span{opacity:1;transform:none}
+#fin .acts{display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:18px}
+#fin .acts .btn{margin:0;width:100%;max-width:340px;padding:14px 20px;font-size:14.5px;text-align:center;display:block}
+#fin .btn.out,#fin .mini .btn.out{background:#fff;color:var(--ocre);border:1.5px solid var(--ocre);box-shadow:none;font-weight:500}
+#fin .claim{margin:16px auto 0;text-align:center;font-size:12px;opacity:.6;max-width:300px}
+#fin .rev{color:var(--vert);margin:10px auto 0;display:block;background:none;border:0;font:500 14px Poppins,sans-serif;text-decoration:underline;text-underline-offset:4px;opacity:.85;cursor:pointer}
+#dim{position:absolute;inset:0;z-index:24;background:rgba(20,26,22,.5);opacity:0;pointer-events:none;transition:opacity .7s ease}
+#dim.on{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){#fin,#dim,#fin .body{transition-duration:.01s}#fin .head .cue svg,#fin.peek.bump .head{animation:none}}
 </style>
 </head>
 <body>
@@ -88,11 +108,20 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;backgrou
     <p style="margin-top:14px;font-size:13px;opacity:.7">Avec le son, c'est mieux.</p>
   </section>
 
-  <section class="layer hidden" id="fin">
-    <div class="carte">
+  <section class="layer" id="fin" aria-label="Un petit mot de votre conseiller">
+    <div class="grab"></div>
+    <button class="head" id="head" type="button" aria-expanded="false">
+      <img id="ag-photo" alt="" width="56" height="56">
+      <div class="id"><b id="ag-nom"></b><span id="ag-titre"></span></div>
+      <div class="cue"><span id="cue-t">Un petit mot pour vous</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></div>
+    </button>
+    <div class="mini">
+      <a class="btn out" id="cta2" target="_blank" rel="noopener">Pré-estimer mon bien</a>
+      <a class="btn" id="ag-tel2" href="#">Contactez-moi</a>
+    </div>
+    <div class="body">
       <h2>Bonne année 2027<span class="pt">.</span></h2>
       <p class="mot" id="ag-msg"></p>
-      <div class="who"><img id="ag-photo" alt="" width="84" height="84"><div><b id="ag-nom"></b><span id="ag-titre"></span></div></div>
       <div class="acts">
         <a class="btn out" id="cta" target="_blank" rel="noopener">Pré-estimez votre bien en 2 minutes</a>
         <a class="btn" id="ag-tel" href="#">Contactez-moi</a>
@@ -101,6 +130,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;backgrou
       <button class="rev" id="rev">Revoir la vidéo</button>
     </div>
   </section>
+  <div id="dim"></div>
 </div>
 <a class="pastille" href="https://abriculteurs.com/" target="_blank" rel="noopener"><img src="logo-blanc.png" alt="abriculteurs" width="104" height="14"></a>
 
@@ -118,17 +148,49 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;backgrou
   function show(el){el.classList.remove('hidden')} function hide(el){el.classList.add('hidden')}
   function play(){var p=v.play(); if(p&&p.catch)p.catch(function(){show(intro)})}
   function pop(paused){ico.innerHTML=paused?'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>';flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go')}
-  document.getElementById('go').addEventListener('click',function(){started=true;hide(intro);hide(fin);play()});
-  document.getElementById('rev').addEventListener('click',function(){hide(fin);v.currentTime=0;play()});
+
+  var T_PEEK=17.0,T_OPEN=28.3,dismissed=false,autoOpened=false,bumped=false,head=document.getElementById('head'),dim=document.getElementById('dim'),cueT=document.getElementById('cue-t');
+  function setS(s){fin.classList.remove('peek','open');if(s)fin.classList.add(s);dim.classList.toggle('on',s==='open');head.setAttribute('aria-expanded',s==='open');
+    if(s==='peek'&&!bumped){bumped=true;fin.classList.add('bump')}}
+  function st(){return fin.classList.contains('open')?'open':fin.classList.contains('peek')?'peek':''}
+  function sync(){var t=v.currentTime||0; if(!started)return;
+    if(t>=T_OPEN&&!dismissed&&!autoOpened){autoOpened=true;setS('open');return}
+    if(st()==='open')return;
+    if(t>=T_PEEK){if(st()!=='peek')setS('peek')}else if(st()==='peek')setS('')}
+  head.addEventListener('click',function(){if(moved)return;if(st()==='open'){dismissed=true;setS('peek')}else setS('open')});
+  dim.addEventListener('click',function(){dismissed=true;setS('peek')});
+  var y0=null,moved=false;
+  fin.addEventListener('pointerdown',function(e){if(e.target.closest('.body'))return;y0=e.clientY;moved=false});
+  fin.addEventListener('pointermove',function(e){if(y0===null)return;var dy=e.clientY-y0;if(Math.abs(dy)>14)moved=true});
+  fin.addEventListener('pointerup',function(e){if(y0===null)return;var dy=e.clientY-y0;y0=null;
+    if(dy<-24){setS('open')}else if(dy>24){dismissed=true;setS(st()==='open'?'peek':st())}
+    setTimeout(function(){moved=false},50)});
+
+  var T_PEEK=17.0,T_OPEN=28.3,dismissed=false,autoOpened=false,bumped=false,head=document.getElementById('head'),dim=document.getElementById('dim'),cueT=document.getElementById('cue-t');
+  function setS(s){fin.classList.remove('peek','open');if(s)fin.classList.add(s);dim.classList.toggle('on',s==='open');head.setAttribute('aria-expanded',s==='open');
+    if(s==='peek'&&!bumped){bumped=true;fin.classList.add('bump')}}
+  function st(){return fin.classList.contains('open')?'open':fin.classList.contains('peek')?'peek':''}
+  function sync(){var t=v.currentTime||0; if(!started)return;
+    if(t>=T_OPEN&&!dismissed&&!autoOpened){autoOpened=true;setS('open');return}
+    if(st()==='open')return;
+    if(t>=T_PEEK){if(st()!=='peek')setS('peek')}else if(st()==='peek')setS('')}
+  head.addEventListener('click',function(){if(moved)return;if(st()==='open'){dismissed=true;setS('peek')}else setS('open')});
+  dim.addEventListener('click',function(){dismissed=true;setS('peek')});
+  var y0=null,moved=false;
+  fin.addEventListener('pointerdown',function(e){if(e.target.closest('.body'))return;y0=e.clientY;moved=false});
+  fin.addEventListener('pointermove',function(e){if(y0===null)return;var dy=e.clientY-y0;if(Math.abs(dy)>14)moved=true});
+  fin.addEventListener('pointerup',function(e){if(y0===null)return;var dy=e.clientY-y0;y0=null;
+    if(dy<-24){setS('open')}else if(dy>24){dismissed=true;setS(st()==='open'?'peek':st())}
+    setTimeout(function(){moved=false},50)});
+  document.getElementById('go').addEventListener('click',function(){started=true;hide(intro);play()});
+  document.getElementById('rev').addEventListener('click',function(){dismissed=false;autoOpened=false;setS('');v.currentTime=0;play()});
   v.addEventListener('click',function(){if(!started)return; if(v.paused){play();pop(false)}else{v.pause();pop(true)}});
-  document.addEventListener('keydown',function(e){if(e.code==='Space'&&started&&fin.classList.contains('hidden')){e.preventDefault();v.click()}});
-  v.addEventListener('timeupdate',function(){if(v.duration)bar.style.width=(100*v.currentTime/v.duration)+'%'});
-  var t;
-  v.addEventListener('ended',function(){clearTimeout(t);t=setTimeout(function(){if(v.ended)show(fin)},1600)});
-  v.addEventListener('play',function(){clearTimeout(t);hide(fin)});
+  document.addEventListener('keydown',function(e){if(e.code==='Space'&&started&&st()!=='open'){e.preventDefault();v.click()}});
+  v.addEventListener('timeupdate',function(){if(v.duration)bar.style.width=(100*v.currentTime/v.duration)+'%';sync()});
+  v.addEventListener('ended',function(){if(st()!=='open'&&!dismissed){autoOpened=true;setS('open')}else if(st()==='')setS('peek')});
   function seek(e){var r=ctl.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;x=Math.max(0,Math.min(1,x));if(v.duration){v.currentTime=x*v.duration;bar.style.width=(x*100)+'%'}}
   var drag=false;
-  ctl.addEventListener('pointerdown',function(e){drag=true;ctl.setPointerCapture(e.pointerId);hide(fin);seek(e)});
+  ctl.addEventListener('pointerdown',function(e){drag=true;ctl.setPointerCapture(e.pointerId);seek(e);autoOpened=false;dismissed=false;sync()});
   ctl.addEventListener('pointermove',function(e){if(drag)seek(e)});
   ctl.addEventListener('pointerup',function(){drag=false});
 })();
@@ -145,10 +207,10 @@ function $(i){return document.getElementById(i)}
 $('ag-nom').textContent=ag.nom;$('ag-titre').textContent=ag.titre;
 var ph=$('ag-photo');ph.alt=ag.nom;ph.onerror=function(){ph.style.visibility='hidden'};ph.src=ag.photo;
 var msg=ag.msg||(ag.duo?DUO:DEF),m=$('ag-msg');
-msg.split('\n').forEach(function(l,i){if(i)m.appendChild(document.createElement('br'));var s=document.createElement('span');s.textContent=l;s.style.transitionDelay=(0.5+i*0.5)+'s';m.appendChild(s)});
-var t=$('ag-tel');if(ag.tel){t.href='tel:+33'+ag.tel.replace(/\s/g,'').slice(1);t.textContent=ag.duo?'Contactez-nous':'Contactez-moi'}else t.style.display='none';
+msg.split('\n').forEach(function(l,i){if(i)m.appendChild(document.createElement('br'));var s=document.createElement('span');s.textContent=l;s.style.transitionDelay=(0.4+i*0.4)+'s';m.appendChild(s)});
+var t=$('ag-tel');if(ag.tel){t.href='tel:+33'+ag.tel.replace(/\s/g,'').slice(1);t.textContent=ag.duo?'Contactez-nous':'Contactez-moi';var t2=$('ag-tel2');t2.href=t.href;t2.textContent=t.textContent}else{t.style.display='none';$('ag-tel2').style.display='none'}
 var u=ag.estim+(ag.estim.indexOf('?')>-1?'&':'?')+'utm_source=website&utm_medium=carte-voeux&utm_campaign=carte-voeux-2027&utm_content='+k+'-film';
-$('cta').href=u;
+$('cta').href=u;$('cta2').href=u;$('cta2').href=u;
 })();
 </script>
 </body>
